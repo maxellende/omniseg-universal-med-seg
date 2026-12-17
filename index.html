@@ -99,12 +99,6 @@
     Models are evaluated on <b>10 held-out datasets</b>, including PET, a modality never seen by OmniSeg during training.
   </p>
 
-  <figure>
-    <a href="assets/qualitative.png"><img class="tall" src="assets/qualitative.png" width="2239" height="3589" loading="lazy" style="width:100%" alt="Grid comparing ground truth, UniverSeg, MultiverSeg and OmniSeg masks on ten held-out datasets."></a>
-    <figcaption>  Predictions of OmniSeg and baselines on one example from each held-out dataset, with 16 context examples.
-    The Dice score is shown in the corner of each prediction.</figcaption>
-  </figure>
-
   <div class="scroll" tabindex="0" role="region" aria-label="Dice scores on held-out datasets">
   <table>
     <thead>
@@ -121,6 +115,12 @@
   </table>
   </div>
   <p class="note">Dice score (higher is better) with 16 context examples. Baselines use their released pretrained weights. Best in bold. Average over all tasks. SegGPT on TS Muscles is computed on 10,000 samples. When MultiverSeg is retrained on our data with our setup, it reaches 72.0, and OmniSeg's gain is 5.9 points.</p>
+
+   <figure>
+    <a href="assets/qualitative.png"><img class="tall" src="assets/qualitative.png" width="2239" height="3589" loading="lazy" style="width:100%" alt="Grid comparing ground truth, UniverSeg, MultiverSeg and OmniSeg masks on ten held-out datasets."></a>
+    <figcaption>  Predictions of OmniSeg and baselines on one example from each held-out dataset, with 16 context examples.
+    The Dice score is shown in the corner of each prediction.</figcaption>
+  </figure>
 
   <div class="side-by-side">
   <div>
