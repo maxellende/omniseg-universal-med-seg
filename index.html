@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OmniSeg</title>
+  <meta name="description" content="OmniSeg: Local Attention Learns From Registration For In-Context Medical Image Segmentation">
+  <meta property="og:title" content="OmniSeg">
+  <meta property="og:description" content="In-context medical image segmentation that registers the context onto the query.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <h1>OmniSeg</h1>
+  <p class="title">Local Attention Learns From Registration<br>For In-Context Medical Image Segmentation</p>
+
+  <p class="venue">ICLR 2027</p>
+
+  <ul class="authors">
+    <li>Arthur Ndoko<sup>1,2</sup></li>
+    <li>Maxellende Julienne<sup>1</sup></li>
+    <li>Clément Rambour<sup>3</sup></li>
+    <li>Mathieu De Craene<sup>2</sup></li>
+    <li>Nicolas Thome<sup>1</sup></li>
+  </ul>
+  <p class="affiliations">
+    <span><sup>1</sup>Sorbonne Université, ISIR, Paris, France</span>
+    <span><sup>2</sup>Dassault Systèmes, France</span>
+    <span><sup>3</sup>Sorbonne Université, Paris, France</span>
+  </p>
+
+  <!-- LINKS: when available, change <span class="button ..."> to <a class="button ..." href="URL"> (same classes), </span> to </a>, and remove "(coming soon)". Keep the <svg> logo. Logos: Simple Icons (CC0), and the official 3D Slicer mark. -->
+  <div class="buttons">
+    <span class="button arxiv"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg>Paper (coming soon)</span>
+    <span class="button github"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Code (coming soon)</span>
+    <span class="button huggingface"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg>Weights (coming soon)</span>
+    <span class="button slicer"><img class="icon" src="assets/slicer.svg" width="20" height="20" alt="">3D Slicer plugin (coming soon)</span>
+
+  </div>
+</header>
+
+<main>
+
+<section id="overview">
+  <h2>Unlocking universal medical segmentation with in-context segmentation robust to spatial misalignment.</h2>
+  <figure>
+    <!-- <img src="assets/pca_dvf.png" width="2106" height="558" loading="lazy" alt="Query features and warped context masks at five decoder levels. The overlap of the warped context mask with the query mask rises from 0.83 to 0.95 Dice."> -->
+    <!-- <figcaption>
+      Intermediate outputs of the SpotBlocks, from the bottleneck (L=4) to the last decoder level (L=0).
+      <b>Top:</b> query features projected onto their first three principal components.
+      <b>Bottom:</b> a context mask progressively registered onto the query mask.
+      </figcaption> -->
+    <img src="assets/CT_AMOS_seed58.png" width="2400" height="1030" alt="Liver CT example from AMOS. Across the SpotBlocks, from the bottleneck (L=4) to the last decoder level (L=0), the context mask is progressively registered onto the query mask, and the Dice between them rises from 0.76 to 0.96. The predicted mask reaches a Dice of 0.98.">
+    <figcaption>
+      <b>Gradual registration of context onto query</b> for the liver (AMOS), from the bottleneck (L=4) to the last decoder level (L=0).
+      <i>Top</i> row shows the DVFs computed from feature maps in the SRM, with the context-query mask overlay.
+      <i>Middle</i> row overlaps the warped context mask on the query mask.
+      <i>Bottom</i> row shows the deformation grid.
+    </figcaption>
+  </figure>
+
+  <!-- <figure class="pair">
+    <img src="assets/teaser.png" width="1500" height="1272" alt="Hip X-ray example. A previous method that assumes query-context alignment predicts an inaccurate femur mask (Dice 0.84). OmniSeg softly registers the context masks onto the query and predicts an accurate mask (Dice 0.99).">
+    <img src="assets/align_chart.png" width="1000" height="992" alt="Line chart of Dice against the overlap between query and context masks. OmniSeg is above MultiverSeg everywhere, and the gap is largest when overlap is lowest.">
+    <figcaption> The less the context overlaps with the query, the larger OmniSeg's advantage over
+    <a href="https://multiverseg.csail.mit.edu/">MultiverSeg</a> (<b>right</b>).
+   </figcaption>
+  </figure> -->
+  <div class="abstract">
+    <p>
+      In-Context Segmentation (ICS) uses a small set of annotated samples as a prompt and has proven to be a powerful paradigm for both domain and task generalization in medical image segmentation.
+      However, current ICS models often assume that the query image and the provided context are spatially aligned, a condition frequently unmet in real-world clinical scenarios.
+    </p>
+    <p>
+      This paper introduces <b>OmniSeg</b>, a novel ICS model that dynamically aligns context and query representations, with two core contributions: <b>SpotBlock</b>, a new module combining spatial and contextual dense attention, and a <b>deep registration scheme</b> that supervises this attention with a registration loss.
+      Our method better leverages the context set, which is crucial for out-of-distribution scenarios, and thus achieves strong generalization.
+    </p>
+    <p>
+      OmniSeg significantly outperforms state-of-the-art ICS methods, yielding an average gain of 9.8 Dice points against the best baseline across 10 held-out datasets.
+      Our approach paves the way for a new generation of spatially-aware ICS models.
+      Source code and weights will be released soon.
+    </p>
+  </div>
+
+  <figure>
+    <img src="assets/overview.png" width="2286" height="976" alt="OmniSeg architecture: two-branch encoder, SpotBlocks in the bottleneck and decoder, a segmentation loss on the output, and a registration loss at every decoder level.">
+    <figcaption>OmniSeg is a U-shaped network. A two-branch convolutional encoder processes the query and the context separately,
+    then the bottleneck and decoder fuse them with a succession of <b>SpotBlocks</b>.
+  </figcaption>
+  </figure>
+
+<section id="results">
+  <h2>Results</h2>
+  <p>
+    We assembled <b>1.8 million image-mask pairs</b> across <b>8 imaging modalities</b> and 80 subsets.
+    Models are evaluated on <b>10 held-out datasets</b>, including PET, a modality never seen by OmniSeg during training.
+  </p>
+
+  <figure>
+    <a href="assets/qualitative.png"><img class="tall" src="assets/qualitative.png" width="2239" height="3589" loading="lazy" style="width:100%" alt="Grid comparing ground truth, UniverSeg, MultiverSeg and OmniSeg masks on ten held-out datasets."></a>
+    <figcaption>  Predictions of OmniSeg and baselines on one example from each held-out dataset, with 16 context examples.
+    The Dice score is shown in the corner of each prediction.</figcaption>
+  </figure>
+
+  <div class="scroll" tabindex="0" role="region" aria-label="Dice scores on held-out datasets">
+  <table>
+    <thead>
+      <tr><th scope="col">Model</th><th scope="col">IBD<small>MRI</small></th><th scope="col">ACDC<small>MRI</small></th><th scope="col">TS Muscles<small>CT</small></th><th scope="col">AMOS<small>CT</small></th><th scope="col">autoPET<small>PET</small></th><th scope="col">BUID<small>US</small></th><th scope="col">HipXRay<small>X-ray</small></th><th scope="col">PanDental<small>X-ray</small></th><th scope="col">SCR<small>X-ray</small></th><th scope="col">WBC<small>Micro.</small></th><th scope="col">All tasks</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>INSID3</td><td>3.2</td><td>2.9</td><td>1.9</td><td>2.4</td><td>0.0</td><td>13.9</td><td>38.9</td><td>46.6</td><td>17.1</td><td>25.1</td><td>3.9</td></tr>
+      <tr><td>SegGPT</td><td>35.3</td><td>51.8</td><td>31.1</td><td>36.2</td><td>2.4</td><td>34.5</td><td>94.3</td><td>93.4</td><td>81.6</td><td>84.3</td><td>37.1</td></tr>
+      <tr><td>Tyche-TS</td><td>47.3</td><td>68.7</td><td>54.1</td><td>50.4</td><td>19.1</td><td>60.7</td><td>93.1</td><td>93.4</td><td>84.3</td><td>89.0</td><td>54.1</td></tr>
+      <tr><td>UniverSeg</td><td>53.8</td><td>71.6</td><td>59.9</td><td>58.3</td><td>9.2</td><td>58.7</td><td>91.6</td><td>93.2</td><td>84.4</td><td>87.0</td><td>59.7</td></tr>
+      <tr><td>MultiverSeg</td><td>58.6</td><td>76.8</td><td>71.1</td><td>66.6</td><td>17.5</td><td>64.8</td><td>96.4</td><td>94.4</td><td>89.3</td><td><b>90.5</b></td><td>68.1</td></tr>
+      <tr class="ours"><td><b>OmniSeg</b></td><td><b>63.1</b></td><td><b>83.1</b></td><td><b>83.0</b></td><td><b>79.3</b></td><td><b>28.9</b></td><td><b>67.4</b></td><td><b>97.0</b></td><td><b>94.9</b></td><td><b>91.8</b></td><td>90.3</td><td><b>77.9</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Dice score (higher is better) with 16 context examples. Baselines use their released pretrained weights. Best in bold. Average over all tasks. SegGPT on TS Muscles is computed on 10,000 samples. When MultiverSeg is retrained on our data with our setup, it reaches 72.0, and OmniSeg's gain is 5.9 points.</p>
+
+  <div class="side-by-side">
+  <div>
+  <h3>Robust to misalignment</h3>
+  <p>
+    In a controlled experiment, we shift the query crop while the context stays centered on the target.
+    At an offset of 75% of the target's bounding box, MultiverSeg loses 57.4 (AMOS) and 44.1 (IBD) Dice points. OmniSeg loses less than 6 on both tasks.
+  </p>
+  </div>
+  <figure>
+    <img class="narrow" src="assets/displacement.png" width="879" height="1100" loading="lazy" style="width:60%" alt="Dice against query offset for AMOS left kidney and IBD stomach. MultiverSeg drops to about 40 at 75% offset, OmniSeg stays above 80.">
+  </figure>
+
+  <div>
+  <h3>Robust to irrelevant context</h3>
+  <p>
+    We replace half of the context set with examples from other tasks and measure the effect on white blood cell cytoplasm (WBC).
+    The model with DCP is the most accurate and loses the least.
+  </p>
+  </div>
+  <div>
+  <div class="scroll" tabindex="0" role="region" aria-label="Robustness to outlier context examples">
+  <table>
+    <thead><tr><th scope="col">Model</th><th scope="col">Clean</th><th scope="col">Corrupted</th><th scope="col">Change</th></tr></thead>
+    <tbody>
+      <tr><td>MultiverSeg</td><td>84.9</td><td>69.2</td><td>&minus;15.7</td></tr>
+      <tr><td>SRM</td><td>86.6</td><td>80.9</td><td>&minus;5.7</td></tr>
+      <tr class="ours"><td>SRM + DCP</td><td><b>87.7</b></td><td><b>83.7</b></td><td><b>&minus;4.0</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Dice score with 16 context examples, before and after corrupting the context set. MultiverSeg is retrained with our setup. SRM and SRM + DCP are OmniSeg variants trained without the registration loss.</p>
+  </div>
+  </div>
+
+  
+
+<section id="efficiency">
+  <h2>Inference efficiency for off-the-shelf use</h2>
+  <h3>Effective with few annotations</h3>
+  <p>
+    OmniSeg improves with context size and outperforms MultiverSeg at every size.
+    Without any retraining, it also outperforms nnU-Net trained on the same few examples on the three datasets shown.
+  </p>
+  <figure>
+    <img src="assets/fewshot.png" width="2400" height="621" loading="lazy" alt="Dice against the number of context examples, on all tasks for OmniSeg and MultiverSeg, and on AMOS, TS Muscles and ACDC with nnU-Net and a supervised upper bound.">
+    <figcaption>
+      <b>Left:</b> average Dice with 1 to 64 context examples.
+      <b>Right:</b> the same 16 to 128 annotated samples serve as context for the in-context models and as training set for nnU-Net.
+      The dashed line is nnU-Net trained on the full training split.
+    </figcaption>
+  </figure>
+  <h3>Effective with little ressources</h3>
+  <p>
+    With the same number of context examples, OmniSeg costs more than MultiverSeg: 45 ms against 30 ms per image with 16 examples.
+    But it needs fewer examples to be as accurate. <b>With 16 examples, OmniSeg is 1.9 Dice points above MultiverSeg with 64, while being 1.7× faster and using 2.6× fewer GFLOPs.</b>
+  </p>
+  <figure>
+    <img src="assets/efficiency.png" width="2400" height="1041" loading="lazy" alt="GFLOPs and inference time against Dice for OmniSeg and MultiverSeg with 1 to 64 context examples. For the larger context sizes, OmniSeg reaches at least the same Dice with a smaller budget.">
+    <figcaption>
+      GFLOPs (<b>left</b>) and inference time (<b>right</b>) against Dice, for 1 to 64 context examples. Lower and further right is better.
+      Red arrows show the budget OmniSeg saves for at least the same Dice.
+      Measured on one H100 GPU with batch size 1 and 128 × 128 images. MultiverSeg uses its released pretrained weights.
+      Dice is averaged over datasets, so values differ from the task averages above.
+    </figcaption>
+  </figure>
+</section>
+
+<section id="citation">
+  <h2>Citation</h2>
+  <p>If you find our work useful, please cite our paper:</p>
+  <!-- CITATION: add url = {...} once the camera-ready is online. -->
+<pre><code>@inproceedings{ndoko2027omniseg,
+  title     = {Local Attention Learns From Registration
+               For In-Context Medical Image Segmentation},
+  author    = {Ndoko, Arthur and Julienne, Maxellende and Rambour, Cl{\'e}ment
+               and De Craene, Mathieu and Thome, Nicolas},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</code></pre>
+</section>
+
+</main>
+
+<footer>
+  Published at ICLR 2027.
+  Models, code and test data will be released soon.
+</footer>
+
+</body>
+</html>
