@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -7,13 +7,22 @@
   <meta name="description" content="OmniSeg: Local Attention Learns From Registration For In-Context Medical Image Segmentation">
   <meta property="og:title" content="OmniSeg">
   <meta property="og:description" content="In-context medical image segmentation that registers the context onto the query.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header class="hero">
-  <h1>OmniSeg</h1>
-  <p class="title">Local Attention Learns From Registration<br>For In-Context Medical Image Segmentation</p>
+  <div class="title-block">
+    <img class="organs left" src="assets/left_organs_hero.png" width="640" height="333" alt="">
+    <div>
+      <h1>OmniSeg</h1>
+      <p class="title">Local Attention Learns From Registration<br>For In-Context Medical Image Segmentation</p>
+    </div>
+    <img class="organs right" src="assets/right_organs_hero.png" width="640" height="343" alt="">
+  </div>
 
   <p class="venue">Accepted at ICLR 2027 (Poster)</p>
 
@@ -75,7 +84,7 @@
       Source code and weights will be released soon.
     </p>
   </div>
-
+</section>
 
 <section id="results">
   <h2>Results</h2>
@@ -103,13 +112,13 @@
   </div>
   <p class="note">Dice score (higher is better) with 16 context examples. 
     Baselines use their released pretrained weights. Best in bold. SegGPT on TS Muscles is computed on 10,000 samples.
-    The strongest baseline, MultiverSeg, still underperfoms OmnniSeg by 5.9 Dice points when retrained with the same data and recipe.</p>
+    The strongest baseline, MultiverSeg, still underperforms OmniSeg by 5.9 Dice points when retrained with the same data and recipe.</p>
 
   <h3>Performance w.r.t. context size</h3>
   <p>
     OmniSeg improves with context size and outperforms its strongest baseline, MultiverSeg at every size (left).
     In a few-shot scenario where only a handful annotated samples are available for a segmentation task,
-    OmniSeg yields significantly better results that training specialized nnU-Net from on these examples (right).
+    OmniSeg yields significantly better results than training a specialized nnU-Net on these examples (right).
   </p>
   <figure>
     <img src="assets/fewshot.png" width="2400" height="621" loading="lazy" alt="Dice against the number of context examples, on all tasks for OmniSeg and MultiverSeg, and on AMOS, TS Muscles and ACDC with nnU-Net and a supervised upper bound.">
@@ -139,7 +148,7 @@
     The Dice score is shown in the corner of each prediction.</figcaption>
   </figure>
 
-  <!-- <div class="side-by-side">
+  <div class="side-by-side">
     <div>
     <h3>Robust to misalignment</h3>
     <p>
@@ -171,13 +180,9 @@
       </div>
       <p class="note">Dice score with 16 context examples, before and after corrupting the context set. MultiverSeg is retrained with our setup. SRM and SRM + DCP are OmniSeg variants trained without the registration loss.</p>
     </div>
-  </div> -->
+  </div>
 
-  
-
-<!-- <section id="efficiency">
-  
-  <h3>Effective with little ressources</h3>
+  <h3>Effective with little resources</h3>
   <p>
     With the same number of context examples, OmniSeg costs more than MultiverSeg: 45 ms against 30 ms per image with 16 examples.
     But it needs fewer examples to be as accurate. <b>With 16 examples, OmniSeg is 1.9 Dice points above MultiverSeg with 64, while being 1.7× faster and using 2.6× fewer GFLOPs.</b>
@@ -191,9 +196,9 @@
       Dice is averaged over datasets, so values differ from the task averages above.
     </figcaption>
   </figure>
-</section> -->
+</section>
 
-<!-- <section id="citation">
+<section id="citation">
   <h2>Citation</h2>
   <p>If you find our work useful, please cite our paper:</p>
 <pre><code>@inproceedings{ndoko2027local,
@@ -203,7 +208,7 @@
   year      = {2027},
   url       = {https://openreview.net/forum?id=tpC55b8vOJ}
 }</code></pre>
-</section> -->
+</section>
 
 </main>
 
