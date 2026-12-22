@@ -135,6 +135,7 @@ main {
 .authors { display: flex; flex-wrap: nowrap; justify-content: center; gap: .35rem 1.6rem; margin: 0 auto; padding: 0; list-style: none; font-size: 1.08rem; font-weight: 500; white-space: nowrap; }
 .authors sup { color: var(--muted); font-weight: 400; }
 .affiliations { display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1.4rem; margin: .8rem auto 0; max-width: 54rem; color: var(--muted); font-size: .9rem; }
+.affiliations .equal { flex-basis: 100%; }
 .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 2rem; }
 .button {
   display: inline-flex;
