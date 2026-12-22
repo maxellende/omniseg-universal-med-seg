@@ -61,9 +61,9 @@
     </video>
     <figcaption>
       <b>OmniSeg</b> is a universal in-context segmentation model for biomedical imaging. 
-      Its decoder is composed of SpotBlocks, a novel architectural module which densely selects 
+      Its decoder is composed of SpotBlocks, a novel architectural module that densely selects 
       the most relevant context and registers the context onto the query through local attention.
-      After extensive training on a diversified dataset, OmniSeg is able to generalize efficiently to unseen biomedical segmentation tasks
+      After extensive training on a diverse dataset, OmniSeg is able to generalize efficiently to unseen biomedical segmentation tasks
       with only a handful of context examples. 
     </figcaption>
   </figure>
@@ -79,7 +79,7 @@
       Our method better leverages the context set, which is crucial for out-of-distribution scenarios, and thus achieves strong generalization.
     </p>
     <p>
-      OmniSeg significantly outperforms state-of-the-art ICS methods, yielding an average gain of 9.8 Dice points against the best baseline across 10 held-out datasets.
+      OmniSeg significantly outperforms state-of-the-art ICS methods, yielding an average gain of 9.8 Dice points over the best baseline across 10 held-out datasets.
       Our approach paves the way for a new generation of spatially aware ICS models.
       Source code and weights will be released soon.
     </p>
@@ -154,7 +154,7 @@
     <h3>Robust to misalignment</h3>
     <p>
       In a controlled experiment, we shift the query crop while the context stays centered on the target.
-      At an offset of 75% of the target's bounding box, MultiverSeg loses 57.4 (AMOS) and 44.1 (IBD) Dice points. OmniSeg loses less than 6 on both tasks.
+      At an offset of 75% of the target's bounding box, MultiverSeg loses 57.4 (AMOS) and 44.1 (IBD) Dice points. OmniSeg loses fewer than 6 points on both tasks.
     </p>
     </div>
     <figure>
@@ -217,7 +217,7 @@
 </main>
 
 <footer>
-  This page is shared under a CC-BY-SA 4.0 license.
+  This page is shared under a CC BY-SA 4.0 license.
 </footer>
 
 <script>
