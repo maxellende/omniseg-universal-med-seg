@@ -54,7 +54,7 @@
 <main>
 
 <section id="overview">
-  <h2>Unlocking universal medical segmentation with in-context segmentation robust to spatial misalignment.</h2>
+  <h2>Unlocking universal medical segmentation with in-context segmentation robust to spatial misalignment</h2>
   <figure>
     <video src="assets/omniseg_dvf_animation_sequence_unet_clean.mp4" autoplay muted loop playsinline preload="auto" aria-label="Liver CT example from AMOS. Across the SpotBlocks, from the bottleneck (L=4) to the last decoder level (L=0), the context mask is progressively registered onto the query mask.">
       <img src="assets/CT_AMOS_seed58.png" width="2400" height="1030" alt="Liver CT example from AMOS. Across the SpotBlocks, from the bottleneck (L=4) to the last decoder level (L=0), the context mask is progressively registered onto the query mask, and the Dice between them rises from 0.76 to 0.96. The predicted mask reaches a Dice of 0.98.">
@@ -114,22 +114,6 @@
     Baselines use their released pretrained weights. Best in bold. SegGPT on TS Muscles is computed on 10,000 samples.
     The strongest baseline, MultiverSeg, still underperforms OmniSeg by 5.9 Dice points when retrained with the same data and recipe.</p>
 
-  <h3>Effective with few annotations</h3>
-  <p>
-    OmniSeg improves with context set size and outperforms its strongest baseline, MultiverSeg at every size (left).
-    In a few-shot scenario where only a handful annotated samples are available for a segmentation task,
-    OmniSeg yields significantly better results than training a specialized nnU-Net on these examples (right).
-  </p>
-  <figure>
-    <img src="assets/fewshot.png" width="2400" height="621" loading="lazy" alt="Dice against the number of context examples, on all tasks for OmniSeg and MultiverSeg, and on AMOS, TS Muscles and ACDC with nnU-Net and a supervised upper bound.">
-    <figcaption>
-      <b>Left:</b> average Dice with 1 to 64 context examples.
-      <b>Right:</b> the same 16 to 128 annotated samples serve as context for the in-context models and as training set for nnU-Net.
-      The dashed line is nnU-Net trained on the full training split.
-    </figcaption>
-  </figure>
-
-  <h3>Qualitative results</h3>
    <figure>
     <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Qualitative results">
       <button class="carousel-btn prev" type="button" aria-label="Previous slide">&#8249;</button>
@@ -147,6 +131,23 @@
     <figcaption>  Predictions of OmniSeg and baselines on one example from each held-out dataset, with 16 context examples.
     The Dice score is shown in the corner of each prediction.</figcaption>
   </figure>
+
+  <h3>Effective with few annotations</h3>
+  <p>
+    OmniSeg improves with context set size and outperforms its strongest baseline, MultiverSeg at every size (left).
+    In a few-shot scenario where only a handful annotated samples are available for a segmentation task,
+    OmniSeg yields significantly better results than training a specialized nnU-Net on these examples (right).
+  </p>
+  <figure>
+    <img src="assets/fewshot.png" width="2400" height="621" loading="lazy" alt="Dice against the number of context examples, on all tasks for OmniSeg and MultiverSeg, and on AMOS, TS Muscles and ACDC with nnU-Net and a supervised upper bound.">
+    <figcaption>
+      <b>Left:</b> average Dice with 1 to 64 context examples.
+      <b>Right:</b> the same 16 to 128 annotated samples serve as context for the in-context models and as training set for nnU-Net.
+      The dashed line is nnU-Net trained on the full training split.
+    </figcaption>
+  </figure>
+
+  
 
   <div class="side-by-side">
     <div>
