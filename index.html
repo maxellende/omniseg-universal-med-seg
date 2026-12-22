@@ -62,9 +62,9 @@
     <figcaption>
       <b>OmniSeg</b> is a universal in-context segmentation model for biomedical imaging. 
       Its decoder is composed of SpotBlocks, a novel architectural module which densely selects 
-      the most relevant context and register the context onto the query through local attention.
-      After an extensive training on a diversified dataset, OmniSeg is able efficiently generalize to unseen biomedical segmentation tasks
-      with only an handful of context examples. 
+      the most relevant context and registers the context onto the query through local attention.
+      After extensive training on a diversified dataset, OmniSeg is able to generalize efficiently to unseen biomedical segmentation tasks
+      with only a handful of context examples. 
     </figcaption>
   </figure>
 
@@ -80,7 +80,7 @@
     </p>
     <p>
       OmniSeg significantly outperforms state-of-the-art ICS methods, yielding an average gain of 9.8 Dice points against the best baseline across 10 held-out datasets.
-      Our approach paves the way for a new generation of spatially-aware ICS models.
+      Our approach paves the way for a new generation of spatially aware ICS models.
       Source code and weights will be released soon.
     </p>
   </div>
@@ -88,7 +88,7 @@
 
 <section id="results">
   <h2>Results</h2>
-  <h3>Generalization on held-out tasks</h3>
+  <h3>Generalization to held-out tasks</h3>
   <p>
     We assembled <b>1.8 million image-mask pairs</b> across <b>8 imaging modalities</b> and 80 subsets.
     Models are evaluated on <b>10 held-out datasets</b>, including PET, a modality never seen by OmniSeg during training.
@@ -134,8 +134,8 @@
 
   <h3>Effective with few annotations</h3>
   <p>
-    OmniSeg improves with context set size and outperforms its strongest baseline, MultiverSeg at every size (left).
-    In a few-shot scenario where only a handful annotated samples are available for a segmentation task,
+    OmniSeg improves with context set size and outperforms its strongest baseline, MultiverSeg, at every size (left).
+    In a few-shot scenario where only a handful of annotated samples are available for a segmentation task,
     OmniSeg yields significantly better results than training a specialized nnU-Net on these examples (right).
   </p>
   <figure>
@@ -183,7 +183,7 @@
     </div>
   </div>
 
-  <h3>Effective with little resources</h3>
+  <h3>Effective with limited resources</h3>
   <p>
     With the same number of context examples, OmniSeg costs more than MultiverSeg: 45 ms against 30 ms per image with 16 examples.
     But it needs fewer examples to be as accurate. <b>With 16 examples, OmniSeg is 1.9 Dice points above MultiverSeg with 64, while being 1.7× faster and using 2.6× fewer GFLOPs.</b>
