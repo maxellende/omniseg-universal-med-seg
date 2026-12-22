@@ -88,7 +88,7 @@
 
 <section id="results">
   <h2>Results</h2>
-  <h3>Held-out generalization tasks</h3>
+  <h3>Generalization on held-out tasks</h3>
   <p>
     We assembled <b>1.8 million image-mask pairs</b> across <b>8 imaging modalities</b> and 80 subsets.
     Models are evaluated on <b>10 held-out datasets</b>, including PET, a modality never seen by OmniSeg during training.
@@ -114,9 +114,9 @@
     Baselines use their released pretrained weights. Best in bold. SegGPT on TS Muscles is computed on 10,000 samples.
     The strongest baseline, MultiverSeg, still underperforms OmniSeg by 5.9 Dice points when retrained with the same data and recipe.</p>
 
-  <h3>Performance w.r.t. context size</h3>
+  <h3>Effective with few annotations</h3>
   <p>
-    OmniSeg improves with context size and outperforms its strongest baseline, MultiverSeg at every size (left).
+    OmniSeg improves with context set size and outperforms its strongest baseline, MultiverSeg at every size (left).
     In a few-shot scenario where only a handful annotated samples are available for a segmentation task,
     OmniSeg yields significantly better results than training a specialized nnU-Net on these examples (right).
   </p>
